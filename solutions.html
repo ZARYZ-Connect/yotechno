@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solutions – Yotechno | Biometric & Access Control for Every Industry</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f4f0;
+      --accent: #c8f04a;
+      --mid: #141414;
+      --muted: #888;
+      --border: rgba(255, 255, 255, 0.08);
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--white);
+    }
+
+    .nav-cta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.5rem 1.3rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 65px;
+      left: 0;
+      right: 0;
+      background: rgba(10, 10, 10, 0.98);
+      backdrop-filter: blur(16px);
+      padding: 2rem 1.5rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      z-index: 999;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+      color: var(--accent);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--accent);
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      min-height: 58vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(200, 240, 74, 0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(200, 240, 74, 0.4);
+      padding: 0.35rem 0.9rem;
+      border-radius: 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.5s ease both 0.1s;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.5s ease both 0.2s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .page-hero p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: rgba(245, 244, 240, 0.6);
+      max-width: 600px;
+      animation: fadeUp 0.5s ease both 0.35s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-anchors {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2.5rem;
+      animation: fadeUp 0.5s ease both 0.45s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .anchor-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .anchor-btn:hover {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* SHARED */
+    section {
+      padding: 6rem 4rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-body {
+      font-size: 0.97rem;
+      color: rgba(245, 244, 240, 0.6);
+      line-height: 1.75;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--black);
+      padding: 0.85rem 2rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.3s;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: #d6f55c;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.3s;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* ── 1. DOWNLOADS ── */
+    .downloads-wrap {
+      background: var(--mid);
+      border-bottom: 1px solid var(--border);
+      padding: 6rem 4rem;
+    }
+
+    .downloads-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .downloads-header-left h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+    }
+
+    .downloads-header-left p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .dl-card {
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      transition: 0.25s;
+    }
+
+    .dl-card:hover {
+      border-color: rgba(200, 240, 74, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .dl-card-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dl-card-icon {
+      width: 46px;
+      height: 46px;
+      background: rgba(200, 240, 74, 0.08);
+      border: 1px solid rgba(200, 240, 74, 0.15);
+      border-radius: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .dl-card-head h3 {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .dl-card-head span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    .dl-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .dl-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      transition: 0.2s;
+    }
+
+    .dl-item:hover {
+      border-color: rgba(200, 240, 74, 0.25);
+      background: rgba(200, 240, 74, 0.03);
+    }
+
+    .dl-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dl-item-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dl-item-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(200, 240, 74, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(200, 240, 74, 0.3);
+      padding: 0.42rem 0.9rem;
+      border-radius: 2rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: 0.2s;
+      flex-shrink: 0;
+      font-family: var(--font-body);
+    }
+
+    .dl-btn:hover {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    .dl-btn svg {
+      width: 11px;
+      height: 11px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .dl-note {
+      margin-top: 2.5rem;
+      padding: 1.2rem 1.5rem;
+      background: rgba(200, 240, 74, 0.05);
+      border: 1px solid rgba(200, 240, 74, 0.15);
+      border-radius: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .dl-note-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .dl-note p {
+      font-size: 0.83rem;
+      color: rgba(245, 244, 240, 0.6);
+      line-height: 1.65;
+    }
+
+    .dl-note a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ── 2. SOLUTION PILLARS ── */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .pillar-card {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .pillar-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      right: -40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(200, 240, 74, 0.04);
+      transition: 0.4s;
+    }
+
+    .pillar-card:hover {
+      border-color: rgba(200, 240, 74, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .pillar-card:hover::after {
+      background: rgba(200, 240, 74, 0.1);
+      transform: scale(1.4);
+    }
+
+    .pillar-num {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-icon {
+      font-size: 2rem;
+      margin-bottom: 0.9rem;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      line-height: 1.3;
+    }
+
+    .pillar-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── 3. INDUSTRY VERTICALS ── */
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .industry-card {
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .industry-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: 0.3s;
+      transform-origin: left;
+    }
+
+    .industry-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(200, 240, 74, 0.3);
+    }
+
+    .industry-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .industry-body {
+      padding: 2rem;
+    }
+
+    .industry-body h3 {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .industry-body>p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .ind-features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .ind-feat {
+      font-size: 0.8rem;
+      color: rgba(245, 244, 240, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .ind-feat::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── 4. PROCESS TIMELINE ── */
+    .process-wrap {
+      background: var(--mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 6rem 4rem;
+    }
+
+    .process-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 2.5rem;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 240, 74, 0.4), transparent);
+      pointer-events: none;
+    }
+
+    .process-step {
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .step-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(200, 240, 74, 0.08);
+      border: 2px solid rgba(200, 240, 74, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+      transition: 0.3s;
+    }
+
+    .process-step:hover .step-circle {
+      background: var(--accent);
+      color: var(--black);
+      border-color: var(--accent);
+    }
+
+    .process-step h4 {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .process-step p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── 5. HARDWARE + SOFTWARE CAPABILITIES ── */
+    .capability-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .cap-block {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 3rem 2.5rem;
+    }
+
+    .cap-block h3 {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .cap-block>p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .cap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .cap-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .cap-item:hover {
+      border-color: rgba(200, 240, 74, 0.25);
+    }
+
+    .cap-item-icon {
+      width: 34px;
+      height: 34px;
+      background: rgba(200, 240, 74, 0.07);
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cap-item h5 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .cap-item p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ── 6. INTEGRATION ECOSYSTEM ── */
+    .integration-strip {
+      padding: 6rem 4rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .integration-strip-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .integration-strip h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.02em;
+    }
+
+    .integration-strip>div>p,
+    .int-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .integrations-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .int-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1rem 1.2rem;
+      transition: 0.2s;
+    }
+
+    .int-chip:hover {
+      border-color: rgba(200, 240, 74, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .int-chip-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .int-chip span {
+      font-size: 0.83rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* ── 7. CTA ── */
+    .cta-band {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      margin: 4rem 2rem;
+      padding: 4rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 240, 74, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-band h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+
+    .cta-band p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 4rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 3rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo span {
+      color: var(--accent);
+    }
+
+    .footer-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .footer-contact {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .footer-contact a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer-col h5 {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-col a {
+      color: rgba(245, 244, 240, 0.55);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      padding: 1.5rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      nav {
+        padding: 1rem 2rem;
+      }
+
+      section {
+        padding: 5rem 2rem;
+      }
+
+      .downloads-wrap {
+        padding: 5rem 2rem;
+      }
+
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .capability-split {
+        grid-template-columns: 1fr;
+      }
+
+      .integration-strip {
+        padding: 5rem 2rem;
+      }
+
+      .integration-strip-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .process-wrap {
+        padding: 5rem 2rem;
+      }
+
+      .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+      }
+
+      .process-steps::before {
+        display: none;
+      }
+
+      footer {
+        padding: 3rem 2rem;
+        gap: 2rem;
+      }
+
+      .footer-bottom {
+        padding: 1.2rem 2rem;
+      }
+
+      .cta-band {
+        padding: 3rem 2.5rem;
+        margin: 3rem 1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .page-hero {
+        padding: 9rem 1.5rem 4rem;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .downloads-wrap {
+        padding: 4rem 1.5rem;
+      }
+
+      .downloads-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .downloads-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .industries-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-wrap {
+        padding: 4rem 1.5rem;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .integration-strip {
+        padding: 4rem 1.5rem;
+      }
+
+      .integrations-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta-band {
+        flex-direction: column;
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+        margin: 2rem 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+
+      .cta-btns {
+        justify-content: center;
+      }
+
+      footer {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3rem 1.5rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1.2rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .hero-anchors {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .integrations-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Yo<span>techno</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="Products.html">Products</a></li>
+      <li><a href="solutions.html" class="active">Solutions</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+    <a href="Contact.html" class="nav-cta">Get a Quote</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="Products.html">Products</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="Contact.html">Contact</a>
+    <a href="Contact.html">Get a Quote →</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <span class="hero-tag">Complete Security Solutions Provider</span>
+    <h1>Smarter Security.<br /><em>Built for Your Business.</em></h1>
+    <p>From free software downloads to full on-site deployment — Yotechno delivers end-to-end biometric identity and
+      access control solutions backed by certified experts.</p>
+    <div class="hero-anchors">
+      <a href="#downloads" class="anchor-btn">⬇ Software Downloads</a>
+      <a href="#pillars" class="anchor-btn">⚙ Our Capabilities</a>
+      <a href="#industries" class="anchor-btn">🏢 Industries</a>
+      <a href="#process" class="anchor-btn">📋 Our Process</a>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+  1. SOFTWARE DOWNLOADS — placed first
+════════════════════════════════════════ -->
+  <div class="downloads-wrap" id="downloads">
+    <div class="downloads-header reveal">
+      <div class="downloads-header-left">
+        <span class="section-label">Free Software Downloads</span>
+        <h2>Attendance &amp; Management<br />Software Downloads</h2>
+        <p>Download the latest versions of our attendance, access control, and cafeteria management software — free for
+          all Yotechno device users. Available for Windows and Linux.</p>
+      </div>
+    </div>
+    <div class="downloads-grid">
+
+      <div class="dl-card reveal reveal-delay-1">
+        <div class="dl-card-head">
+          <div class="dl-card-icon">🖥️</div>
+          <div>
+            <h3>Attendance Software – Windows</h3><span>Windows 64-bit · ZIP Archives</span>
+          </div>
+        </div>
+        <div class="dl-items">
+          <div class="dl-item">
+            <div class="dl-item-info">
+              <div class="dl-item-name">WDMS 9.0.7 – Windows 64-bit</div>
+              <div class="dl-item-meta">Easy WDMS &nbsp;·&nbsp; Win x64 &nbsp;·&nbsp; ZIP</div>
+            </div>
+            <a href="https://d1agmp9y4cki1i.cloudfront.net/files/20230904/easywdms-9.0.7-win-x64%20%282%29.zip" download
+              class="dl-btn">
+              <svg viewBox="0 0 16 16">
+                <path
+                  d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z" />
+                <path
+                  d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z" />
+              </svg>
+              Download
+            </a>
+          </div>
+          <div class="dl-item">
+            <div class="dl-item-info">
+              <div class="dl-item-name">Easy TimePro 9.0.7 – Windows 64-bit</div>
+              <div class="dl-item-meta">Easy TimePro &nbsp;·&nbsp; Win x64 &nbsp;·&nbsp; ZIP</div>
+            </div>
+            <a href="https://d1agmp9y4cki1i.cloudfront.net/files/20230904/easytimepro-9.0.7-win-x64%20%282%29.zip"
+              download class="dl-btn">
+              <svg viewBox="0 0 16 16">
+                <path
+                  d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z" />
+                <path
+                  d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z" />
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dl-card reveal reveal-delay-2">
+        <div class="dl-card-head">
+          <div class="dl-card-icon">💿</div>
+          <div>
+            <h3>Desktop Applications</h3><span>Windows .NET &amp; Security Suite</span>
+          </div>
+        </div>
+        <div class="dl-items">
+          <div class="dl-item">
+            <div class="dl-item-info">
+              <div class="dl-item-name">ZKTimeNet 3.0 – .NET App</div>
+              <div class="dl-item-meta">ZKTimeNet &nbsp;·&nbsp; .NET 3.0 &nbsp;·&nbsp; ZIP</div>
+            </div>
+            <a href="https://d1agmp9y4cki1i.cloudfront.net/files/20230816/ZKTimeNet%203.0.zip" download class="dl-btn">
+              <svg viewBox="0 0 16 16">
+                <path
+                  d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z" />
+                <path
+                  d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z" />
+              </svg>
+              Download
+            </a>
+          </div>
+          <div class="dl-item">
+            <div class="dl-item-info">
+              <div class="dl-item-name">ZKBio CVSecurity 6.3.0R V6000</div>
+              <div class="dl-item-meta">India Edition &nbsp;·&nbsp; Win x64 &nbsp;·&nbsp; EXE</div>
+            </div>
+            <a href="https://d1agmp9y4cki1i.cloudfront.net/files/20240808/India_ZKBio_CVSecurity_6.3.0_R_x64_.exe"
+              download class="dl-btn">
+              <svg viewBox="0 0 16 16">
+                <path
+                  d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z" />
+                <path
+                  d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z" />
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dl-card reveal reveal-delay-3">
+        <div class="dl-card-head">
+          <div class="dl-card-icon">🐧</div>
+          <div>
+            <h3>Attendance Software – Linux</h3><span>Linux 64-bit · ZIP Archives</span>
+          </div>
+        </div>
+        <div class="dl-items">
+          <div class="dl-item">
+            <div class="dl-item-info">
+              <div class="dl-item-name">WDMS 9.0.7 – Linux x64</div>
+              <div class="dl-item-meta">Easy WDMS &nbsp;·&nbsp; Linux x64 &nbsp;·&nbsp; ZIP</div>
+            </div>
+            <a href="https://zkteco-india-official-website.s3.ap-south-1.amazonaws.com/files/20230404/easywdms-9.0.7-linux-x64.zip"
+              download class="dl-btn">
+              <svg viewBox="0 0 16 16">
+                <path
+                  d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z" />
+                <path
+                  d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z" />
+              </svg>
+              Download
+            </a>
+          </div>
+          <div class="dl-item">
+            <div class="dl-item-info">
+              <div class="dl-item-name">Easy TimePro 9.0.7 – Linux x64</div>
+              <div class="dl-item-meta">Easy TimePro &nbsp;·&nbsp; Linux x64 (Updated) &nbsp;·&nbsp; ZIP</div>
+            </div>
+            <a href="https://d1agmp9y4cki1i.cloudfront.net/files/20230901/easytimepro-9.0.7-linux-x64-Updated.zip"
+              download class="dl-btn">
+              <svg viewBox="0 0 16 16">
+                <path
+                  d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z" />
+                <path
+                  d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z" />
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dl-card reveal reveal-delay-1">
+        <div class="dl-card-head">
+          <div class="dl-card-icon">☕</div>
+          <div>
+            <h3>Additional Modules</h3><span>Cafeteria &amp; Add-on Tools</span>
+          </div>
+        </div>
+        <div class="dl-items">
+          <div class="dl-item">
+            <div class="dl-item-info">
+              <div class="dl-item-name">Easy Cafeteria Module</div>
+              <div class="dl-item-meta">Cafeteria Management &nbsp;·&nbsp; ZIP</div>
+            </div>
+            <a href="https://d1agmp9y4cki1i.cloudfront.net/files/20230828/easy%20Cafeteria.zip" download class="dl-btn">
+              <svg viewBox="0 0 16 16">
+                <path
+                  d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z" />
+                <path
+                  d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z" />
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="dl-note reveal">
+      <div class="dl-note-icon">💡</div>
+      <p><strong style="color:var(--accent)">Need installation help?</strong> Our certified technicians can remotely
+        configure and deploy any of these software products on your servers. <a href="Contact.html">Contact our support
+          team →</a></p>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+  2. SIX SOLUTION PILLARS
+════════════════════════════════════════ -->
+  <section id="pillars">
+    <span class="section-label reveal">What We Deliver</span>
+    <h2 class="section-title reveal reveal-delay-1">Six Core Solution Capabilities</h2>
+    <p class="section-body reveal reveal-delay-2" style="max-width:560px;">Every Yotechno engagement is built around
+      these six pillars — giving your business a complete, integrated, and future-proof security infrastructure from day
+      one.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal reveal-delay-1">
+        <div class="pillar-num">Pillar 01</div>
+        <span class="pillar-icon">🔐</span>
+        <h3>Biometric Access Control</h3>
+        <p>Replace keys and PINs with fingerprint, face, and iris recognition — ensuring only authorised individuals
+          enter restricted zones, around the clock.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-2">
+        <div class="pillar-num">Pillar 02</div>
+        <span class="pillar-icon">⏱️</span>
+        <h3>Workforce Time &amp; Attendance</h3>
+        <p>Automate punch-in and punch-out with biometric terminals. Eliminate buddy punching, manual errors, and sync
+          data instantly with your payroll system.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-3">
+        <div class="pillar-num">Pillar 03</div>
+        <span class="pillar-icon">🚧</span>
+        <h3>Physical Entrance Control</h3>
+        <p>Manage pedestrian and vehicle flow intelligently using flap barriers, turnstiles, boom gates, and swing
+          barriers — all monitored from a central dashboard.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-1">
+        <div class="pillar-num">Pillar 04</div>
+        <span class="pillar-icon">🛡️</span>
+        <h3>Security Inspection Systems</h3>
+        <p>Deploy walk-through metal detectors, handheld scanners, and X-ray baggage systems at entry checkpoints for
+          comprehensive threat screening.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-2">
+        <div class="pillar-num">Pillar 05</div>
+        <span class="pillar-icon">📊</span>
+        <h3>Centralised Management Software</h3>
+        <p>Control every device, door, and user from one screen. Generate compliance reports, configure time zones, and
+          manage multi-location deployments remotely.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-3">
+        <div class="pillar-num">Pillar 06</div>
+        <span class="pillar-icon">🔗</span>
+        <h3>System Integration &amp; APIs</h3>
+        <p>Connect with existing HR, ERP, payroll, CCTV, and building management systems using open APIs — no
+          rip-and-replace, no disruption to your operations.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+  3. INDUSTRY VERTICALS
+════════════════════════════════════════ -->
+  <section id="industries"
+    style="background:var(--mid); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <span class="section-label reveal">Industries We Serve</span>
+    <h2 class="section-title reveal reveal-delay-1">Tailored for Every Sector</h2>
+    <p class="section-body reveal reveal-delay-2" style="max-width:560px;">Security requirements vary by industry. We
+      configure every deployment to match your sector's compliance rules, operational environment, and workforce scale.
+    </p>
+    <div class="industries-grid">
+      <div class="industry-card reveal reveal-delay-1">
+        <div class="industry-body">
+          <h3>🏢 Corporate &amp; Office Spaces</h3>
+          <p>Multi-floor role-based access, boardroom restrictions, visitor logging, and face recognition attendance for
+            modern offices and co-working hubs.</p>
+          <div class="ind-features">
+            <span class="ind-feat">Multi-door access by employee role</span>
+            <span class="ind-feat">Real-time visitor management portal</span>
+            <span class="ind-feat">Face recognition attendance terminals</span>
+            <span class="ind-feat">Payroll &amp; HR software integration</span>
+          </div>
+        </div>
+      </div>
+      <div class="industry-card reveal reveal-delay-2">
+        <div class="industry-body">
+          <h3>🏭 Industrial &amp; Manufacturing</h3>
+          <p>Rugged terminals, zone-based access restrictions, shift tracking, and high-capacity turnstiles designed for
+            demanding factory environments.</p>
+          <div class="ind-features">
+            <span class="ind-feat">Zone &amp; shift-based access rules</span>
+            <span class="ind-feat">Full-height &amp; tripod turnstiles</span>
+            <span class="ind-feat">Hazardous area entry lockdown</span>
+            <span class="ind-feat">Contractor &amp; visitor badge management</span>
+          </div>
+        </div>
+      </div>
+      <div class="industry-card reveal reveal-delay-3">
+        <div class="industry-body">
+          <h3>🏫 Education &amp; Campuses</h3>
+          <p>Protect students and staff with perimeter access control, biometric classroom attendance, and automated
+            flap barriers at school entry gates.</p>
+          <div class="ind-features">
+            <span class="ind-feat">Student &amp; staff attendance tracking</span>
+            <span class="ind-feat">Flap barriers at campus perimeter</span>
+            <span class="ind-feat">Library &amp; lab restricted access</span>
+            <span class="ind-feat">Real-time emergency headcount</span>
+          </div>
+        </div>
+      </div>
+      <div class="industry-card reveal reveal-delay-1">
+        <div class="industry-body">
+          <h3>🏥 Healthcare &amp; Hospitals</h3>
+          <p>Restrict access to ICUs, pharmacies, and operation theatres while managing nursing shifts and securing
+            sensitive patient areas 24/7.</p>
+          <div class="ind-features">
+            <span class="ind-feat">ICU, OT &amp; pharmacy zone control</span>
+            <span class="ind-feat">Nursing staff shift attendance</span>
+            <span class="ind-feat">Infection-safe touchless access</span>
+            <span class="ind-feat">CCTV &amp; surveillance integration</span>
+          </div>
+        </div>
+      </div>
+      <div class="industry-card reveal reveal-delay-2">
+        <div class="industry-body">
+          <h3>🛡️ Government &amp; Defence</h3>
+          <p>Multi-factor authentication, tamper-proof audit trails, and hardened inspection systems for courts,
+            government offices, and defence facilities.</p>
+          <div class="ind-features">
+            <span class="ind-feat">Multi-factor biometric authentication</span>
+            <span class="ind-feat">Walk-through &amp; X-ray inspection</span>
+            <span class="ind-feat">Tamper-proof event audit logs</span>
+            <span class="ind-feat">Compliance-ready access reports</span>
+          </div>
+        </div>
+      </div>
+      <div class="industry-card reveal reveal-delay-3">
+        <div class="industry-body">
+          <h3>🅿️ Commercial &amp; Retail Properties</h3>
+          <p>ANPR boom barriers, smart flap gates, and FaceKiosk terminals for malls, business parks, and retail
+            complexes requiring smooth visitor flow.</p>
+          <div class="ind-features">
+            <span class="ind-feat">ANPR-enabled vehicle boom barriers</span>
+            <span class="ind-feat">Tenant &amp; visitor access control</span>
+            <span class="ind-feat">Self-service FaceKiosk terminals</span>
+            <span class="ind-feat">Centralised multi-site dashboard</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+  4. DELIVERY PROCESS
+════════════════════════════════════════ -->
+  <section id="process" style="padding:0;">
+    <div class="process-wrap">
+      <div class="process-header">
+        <span class="section-label reveal">How We Work</span>
+        <h2 class="section-title reveal reveal-delay-1">From First Call to Full Deployment</h2>
+        <p class="section-body reveal reveal-delay-2" style="max-width:520px; margin:0 auto;">One partner. Full
+          accountability. We manage every step — so you're never coordinating between separate vendors, installers, and
+          support desks.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal reveal-delay-1">
+          <div class="step-circle">01</div>
+          <h4>Discovery Call</h4>
+          <p>We understand your security challenges, headcount, site layout, and budget — then map out exactly what
+            needs to be solved.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <div class="step-circle">02</div>
+          <h4>Site Survey &amp; Design</h4>
+          <p>Our engineers visit your premises, assess every access point, and produce a tailored solution architecture
+            with hardware recommendations.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-3">
+          <div class="step-circle">03</div>
+          <h4>Supply &amp; Installation</h4>
+          <p>We deliver certified hardware, handle cabling and mounting, configure all software, and enroll every user
+            into the system.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-4">
+          <div class="step-circle">04</div>
+          <h4>Training &amp; Handover</h4>
+          <p>Your team gets a full system walkthrough, admin training, and complete documentation — before we hand over
+            the keys.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+  5. HARDWARE + SOFTWARE CAPABILITIES
+════════════════════════════════════════ -->
+  <section>
+    <span class="section-label reveal">Full-Stack Delivery</span>
+    <h2 class="section-title reveal reveal-delay-1">Hardware &amp; Software — All in One Package</h2>
+    <p class="section-body reveal reveal-delay-2" style="max-width:540px;">We bundle certified hardware with powerful
+      management software so you get a unified, fully working system — not disconnected parts you have to figure out
+      yourself.</p>
+    <div class="capability-split">
+      <div class="cap-block reveal reveal-delay-1">
+        <h3>🔩 Hardware Solutions</h3>
+        <p>Purpose-built devices engineered for accuracy, durability, and real-world performance across India's diverse
+          deployment environments.</p>
+        <div class="cap-list">
+          <div class="cap-item">
+            <div class="cap-item-icon">👆</div>
+            <div>
+              <h5>Fingerprint &amp; Face Terminals</h5>
+              <p>MB30, SpeedFace V3L, InBio series — supporting fingerprint, face, iris, card, and PIN in one device.
+              </p>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-item-icon">🚪</div>
+            <div>
+              <h5>Access Control Panels</h5>
+              <p>Single to 16-door controllers with Wiegand, RS-485, and TCP/IP connectivity, scalable for any facility
+                size.</p>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-item-icon">⛩️</div>
+            <div>
+              <h5>Entrance Barriers &amp; Turnstiles</h5>
+              <p>FBL flap barriers, tripod turnstiles, full-height gates, swing barriers, and ANPR boom gates.</p>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-item-icon">🔍</div>
+            <div>
+              <h5>Security Inspection Devices</h5>
+              <p>ZKX6550 walk-through gates, handheld metal detectors, and baggage X-ray inspection systems.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cap-block reveal reveal-delay-2">
+        <h3>💻 Software Solutions</h3>
+        <p>Centrally manage your entire security ecosystem from one platform — on any device, across multiple locations,
+          with full audit history.</p>
+        <div class="cap-list">
+          <div class="cap-item">
+            <div class="cap-item-icon">⏱️</div>
+            <div>
+              <h5>Easy WDMS / TimePro</h5>
+              <p>Complete attendance management with shift scheduling, overtime calculations, leave tracking, and
+                payroll-ready exports.</p>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-item-icon">🔐</div>
+            <div>
+              <h5>ZKBio CVSecurity</h5>
+              <p>Enterprise access control platform — real-time door monitoring, event logs, access rule management, and
+                multi-site control.</p>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-item-icon">☕</div>
+            <div>
+              <h5>Easy Cafeteria Module</h5>
+              <p>Biometric-based cashless meal management for corporate and institutional canteens — fast, accurate, and
+                fraud-free.</p>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-item-icon">🔗</div>
+            <div>
+              <h5>API &amp; Payroll Connectors</h5>
+              <p>Pre-built integrations and open APIs to sync attendance data directly into your HR, ERP, or payroll
+                platforms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+  6. INTEGRATION ECOSYSTEM
+════════════════════════════════════════ -->
+  <div class="integration-strip">
+    <div class="integration-strip-inner">
+      <div class="reveal">
+        <span class="section-label">Ecosystem Compatibility</span>
+        <h2>Connects with What You Already Use</h2>
+        <p class="int-desc">Yotechno solutions are designed to plug into your existing infrastructure. No
+          rip-and-replace. No disruption. Just seamless connectivity with your current tools.</p>
+        <div style="margin-top:2rem;"><a href="Contact.html" class="btn-primary">Discuss Your Integration →</a></div>
+      </div>
+      <div class="integrations-list reveal reveal-delay-1">
+        <div class="int-chip">
+          <div class="int-chip-icon">💼</div><span>HR &amp; Payroll Software</span>
+        </div>
+        <div class="int-chip">
+          <div class="int-chip-icon">📹</div><span>CCTV &amp; Surveillance</span>
+        </div>
+        <div class="int-chip">
+          <div class="int-chip-icon">🏢</div><span>Building Management</span>
+        </div>
+        <div class="int-chip">
+          <div class="int-chip-icon">🔥</div><span>Fire &amp; Safety Systems</span>
+        </div>
+        <div class="int-chip">
+          <div class="int-chip-icon">🚗</div><span>Parking Management</span>
+        </div>
+        <div class="int-chip">
+          <div class="int-chip-icon">📋</div><span>ERP &amp; Visitor Systems</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+  7. CTA
+════════════════════════════════════════ -->
+  <div class="cta-band reveal">
+    <div>
+      <h2>Ready to Build Your Security Ecosystem?</h2>
+      <p>Get a free site assessment and a customised solution proposal from our experts — designed for your industry,
+        site size, and budget. Zero obligation.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="Contact.html" class="btn-primary">Get a Free Consultation →</a>
+      <a href="Products.html" class="btn-outline">Browse Products</a>
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <a href="index.html" class="footer-logo">Yo<span>techno</span></a>
+      <p class="footer-desc">India's leading provider of biometric identity and physical access control solutions.
+        Empowering businesses with secure, smart, and reliable technology.</p>
+      <p class="footer-contact">
+        <a href="mailto:sales@yotechno.in">sales@yotechno.in</a><br />
+        <a href="mailto:info@yotechno.in">info@yotechno.in</a><br />
+        Off: 080-49922946 &nbsp;|&nbsp; Mob: +91 9886157696<br />
+        B-1, Devasandra Industrial Estate,<br />Mahadevapura, Bengaluru – 560048
+      </p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="Products.html">Products</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Policy</h5>
+      <ul>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Follow Us</h5>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="Contact.html">Help Center</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span>© 2026 Yotechno. All rights reserved.</span>
+    <span>Built with care in Bengaluru, India</span>
+  </div>
+
+  <script>
+    const hb = document.getElementById('hamburger');
+    const mm = document.getElementById('mobileMenu');
+    hb.addEventListener('click', () => { hb.classList.toggle('open'); mm.classList.toggle('open'); });
+    document.querySelectorAll('.mobile-menu a').forEach(a => {
+      a.addEventListener('click', () => { hb.classList.remove('open'); mm.classList.remove('open'); });
+    });
+    document.querySelectorAll('.reveal').forEach(el => {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) e.target.classList.add('visible'); }, { threshold: 0.08 }).observe(el);
+    });
+  </script>
+</body>
+
+</html>
