@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products – Yotechno | Biometric & Access Control Devices</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --white: #f5f4f0;
+            --accent: #c8f04a;
+            --mid: #1a1a1a;
+            --muted: #888;
+            --border: rgba(255, 255, 255, 0.1);
+            --font-head: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 4rem;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent);
+            color: var(--black);
+        }
+
+        /* ── PAGE HERO ── */
+        .page-hero {
+            min-height: 52vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10rem 4rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(200, 240, 74, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid rgba(200, 240, 74, 0.4);
+            padding: 0.35rem 0.9rem;
+            border-radius: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeUp 0.5s ease both 0.1s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-head);
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.5s ease both 0.2s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .page-hero p {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: rgba(245, 244, 240, 0.6);
+            max-width: 520px;
+            animation: fadeUp 0.5s ease both 0.35s;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── FILTER BAR ── */
+        .filter-bar {
+            padding: 0 4rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .filter-tab {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-tab:hover {
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .filter-tab.active {
+            background: var(--accent);
+            color: var(--black);
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .product-count {
+            font-size: 0.85rem;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .product-count span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ── PRODUCTS GRID ── */
+        .products-wrap {
+            padding: 0 4rem 6rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* Category heading row */
+        .cat-heading {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 2rem 0 0.5rem;
+        }
+
+        .cat-heading:first-child {
+            padding-top: 0;
+        }
+
+        .cat-heading h2 {
+            font-family: var(--font-head);
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .cat-heading-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .cat-heading-count {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* Product card */
+        .product-card {
+            background: var(--mid);
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(200, 240, 74, 0.3);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.28rem 0.7rem;
+            border-radius: 2rem;
+            z-index: 2;
+        }
+
+        .badge-new {
+            background: var(--accent);
+            color: var(--black);
+        }
+
+        .badge-popular {
+            background: rgba(200, 240, 74, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(200, 240, 74, 0.3);
+        }
+
+        .product-img {
+            aspect-ratio: 1;
+            background: #141414;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 80%;
+            object-fit: contain;
+            transition: transform 0.4s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.07);
+        }
+
+        .product-info {
+            padding: 1.2rem 1.4rem 1.6rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .product-category-tag {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .product-info h3 {
+            font-family: var(--font-head);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            line-height: 1.3;
+        }
+
+        .product-desc {
+            font-size: 0.82rem;
+            color: rgba(245, 244, 240, 0.45);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .product-price sub {
+            font-size: 0.7rem;
+            color: var(--muted);
+            font-weight: 400;
+            vertical-align: baseline;
+        }
+
+        /* No results */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            display: none;
+        }
+
+        .no-results p {
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        /* ── BRANDS STRIP ── */
+        .brands-strip {
+            background: #0d0d0d;
+            padding: 4rem 4rem;
+            text-align: center;
+        }
+
+        .brands-strip p {
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        .brands-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .brand-box {
+            background: var(--mid);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            width: 150px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .brand-box:hover {
+            border-color: rgba(200, 240, 74, 0.4);
+        }
+
+        .brand-box img {
+            max-width: 110px;
+            max-height: 52px;
+            object-fit: contain;
+            filter: grayscale(100%) brightness(1.8);
+            transition: filter 0.2s;
+        }
+
+        .brand-box:hover img {
+            filter: none;
+        }
+
+        /* ── CTA BAND ── */
+        .cta-band {
+            background: var(--mid);
+            border-radius: 2rem;
+            margin: 4rem 4rem 6rem;
+            padding: 4.5rem 5rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-band::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(200, 240, 74, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-band h2 {
+            font-family: var(--font-head);
+            font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+        }
+
+        .cta-band p {
+            font-size: 0.93rem;
+            color: rgba(245, 244, 240, 0.55);
+            line-height: 1.65;
+        }
+
+        .cta-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 500;
+            background: var(--accent);
+            color: var(--black);
+            padding: 0.85rem 2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            color: var(--white);
+            padding: 0.85rem 2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .btn-outline:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+
+        .enquire-btn {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--accent);
+            border: 1px solid rgba(200, 240, 74, 0.35);
+            padding: 0.45rem 1rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .enquire-btn:hover {
+            background: var(--accent);
+            color: var(--black);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 4rem;
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-desc {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-contact {
+            font-size: 0.85rem;
+            color: rgba(245, 244, 240, 0.6);
+            line-height: 1.8;
+        }
+
+        .footer-contact a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer-col h5 {
+            font-family: var(--font-head);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .footer-col ul a {
+            font-size: 0.88rem;
+            color: rgba(245, 244, 240, 0.6);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1100px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .page-hero {
+                padding: 8rem 1.5rem 3rem;
+            }
+
+            .filter-bar {
+                padding: 0 1.5rem 2rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-tabs {
+                gap: 0.5rem;
+            }
+
+            .products-wrap {
+                padding: 0 1.5rem 4rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .brands-strip {
+                padding: 3rem 1.5rem;
+            }
+
+            .cta-band {
+                grid-template-columns: 1fr;
+                margin: 2rem 1.5rem 4rem;
+                padding: 3rem 1.5rem;
+            }
+
+            .cta-btns {
+                flex-direction: row;
+            }
+
+            footer {
+                grid-template-columns: 1fr 1fr;
+                padding: 3rem 1.5rem;
+            }
+
+            .footer-bottom {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+
+            .product-info h3 {
+                font-size: 0.88rem;
+            }
+
+            .filter-tab {
+                font-size: 0.72rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            footer {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 65px;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(16px);
+            padding: 2rem 1.5rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 999;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--border);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+            color: var(--accent);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 900px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="index.html" class="logo">Yo<span>techno</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="Products.html" class="active">Products</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+        <a href="Contact.html" class="nav-cta">Get a Quote</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Products.html">Products</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="Contact.html">Contact</a>
+        <a href="Contact.html">Get a Quote →</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <span class="hero-tag">Solution-Ready Hardware</span>
+        <h1>Our <em>Complete</em><br />Product Range</h1>
+        <p>From fingerprint readers to walk-through metal detectors — every product in our catalogue is backed by
+            professional installation, configuration, and post-sales support.</p>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All Products</button>
+            <button class="filter-tab" data-filter="biometric">Biometric Devices</button>
+            <button class="filter-tab" data-filter="access">Access Control</button>
+            <button class="filter-tab" data-filter="attendance">Time Attendance</button>
+            <button class="filter-tab" data-filter="security">Security Inspection</button>
+            <button class="filter-tab" data-filter="entrance">Entrance Control</button>
+        </div>
+        <p class="product-count">Showing <span id="visibleCount">18</span> products</p>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <div class="products-wrap">
+        <div class="products-grid" id="productsGrid">
+
+            <!-- ── BIOMETRIC DEVICES ── -->
+            <div class="cat-heading" data-cat-label="biometric">
+                <h2>Biometric Devices</h2>
+                <div class="cat-heading-line"></div>
+                <span class="cat-heading-count">5 Products</span>
+            </div>
+
+            <div class="product-card reveal" data-category="biometric">
+                <span class="product-badge badge-popular">Popular</span>
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_8b669492292347db8f8c93d1e909f78b~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_8b669492292347db8f8c93d1e909f78b~mv2.png"
+                        alt="MB30" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Biometric Devices</p>
+                    <h3>MB30</h3>
+                    <p class="product-desc">Multi-biometric terminal with fingerprint, face & card recognition. Ideal
+                        for attendance and access control.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹12,000 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="biometric">
+                <span class="product-badge badge-new">New</span>
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_ceec91d3a03e4811a2b32033b8601ddd~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_ceec91d3a03e4811a2b32033b8601ddd~mv2.png"
+                        alt="SpeedFace V3L" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Biometric Devices</p>
+                    <h3>SpeedFace V3L Series</h3>
+                    <p class="product-desc">High-speed facial recognition terminal with visible light technology and
+                        mask detection support.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹8,900 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="biometric">
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_fa16dc2d30a74bddbcd537a51c172078~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_fa16dc2d30a74bddbcd537a51c172078~mv2.png"
+                        alt="FBL200" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Biometric Devices</p>
+                    <h3>FBL200 Series</h3>
+                    <p class="product-desc">Compact fingerprint reader with RFID card support. Suitable for standalone
+                        door access control setups.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹3,500 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="biometric">
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_d43549fc879a4de2b56b812fa9f6eafd~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_d43549fc879a4de2b56b812fa9f6eafd~mv2.png"
+                        alt="ZK-D100S" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Biometric Devices</p>
+                    <h3>ZK-D100S / ZK-D160</h3>
+                    <p class="product-desc">Handheld biometric verification devices for mobile identity checks and field
+                        authentication.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹2,000 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="biometric">
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_9df85300167b460b9f4a44eb2aaa6681~mv2.png/v1/crop/x_307,y_343,w_459,h_485/fill/w_551,h_582,al_c,lg_1,q_85,enc_avif,quality_auto/fafef7_9df85300167b460b9f4a44eb2aaa6681~mv2.png"
+                        alt="FBL300" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Biometric Devices</p>
+                    <h3>FBL300 Series</h3>
+                    <p class="product-desc">Advanced multi-modal biometric reader supporting fingerprint, face, and card
+                        for enterprise deployments.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹5,500 <sub>incl. taxes</sub></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── ACCESS CONTROL ── -->
+            <div class="cat-heading" data-cat-label="access">
+                <h2>Access Control</h2>
+                <div class="cat-heading-line"></div>
+                <span class="cat-heading-count">4 Products</span>
+            </div>
+
+            <div class="product-card reveal" data-category="access">
+                <span class="product-badge badge-popular">Popular</span>
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_ceec91d3a03e4811a2b32033b8601ddd~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_ceec91d3a03e4811a2b32033b8601ddd~mv2.png"
+                        alt="inBio Series" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Access Control</p>
+                    <h3>inBio160 / 260 / 460</h3>
+                    <p class="product-desc">Enterprise-grade multi-door access controllers supporting up to 4 doors.
+                        TCP/IP, anti-passback, and elevator control.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹14,500 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="access">
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_8b669492292347db8f8c93d1e909f78b~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_8b669492292347db8f8c93d1e909f78b~mv2.png"
+                        alt="C3 Series" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Access Control</p>
+                    <h3>C3 Series Controller</h3>
+                    <p class="product-desc">Scalable access control panels for up to 4 doors with real-time monitoring,
+                        alarm I/O and online management.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹18,000 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="access">
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_fa16dc2d30a74bddbcd537a51c172078~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_fa16dc2d30a74bddbcd537a51c172078~mv2.png"
+                        alt="Atlas Series" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Access Control</p>
+                    <h3>Atlas Series</h3>
+                    <p class="product-desc">Next-gen access control with biometric integration, cloud connectivity, and
+                        advanced event reporting capabilities.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹22,000 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="access">
+                <span class="product-badge badge-new">New</span>
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_d43549fc879a4de2b56b812fa9f6eafd~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_d43549fc879a4de2b56b812fa9f6eafd~mv2.png"
+                        alt="Elevator Control" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Access Control</p>
+                    <h3>Elevator Control System</h3>
+                    <p class="product-desc">Floor-level access restriction for high-rise buildings. Integrates with
+                        standard elevator panels and biometric readers.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹9,800 <sub>incl. taxes</sub></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── TIME ATTENDANCE ── -->
+            <div class="cat-heading" data-cat-label="attendance">
+                <h2>Time & Attendance</h2>
+                <div class="cat-heading-line"></div>
+                <span class="cat-heading-count">3 Products</span>
+            </div>
+
+            <div class="product-card reveal" data-category="attendance">
+                <span class="product-badge badge-popular">Popular</span>
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_8b669492292347db8f8c93d1e909f78b~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_8b669492292347db8f8c93d1e909f78b~mv2.png"
+                        alt="Fingerprint Attendance" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Time Attendance</p>
+                    <h3>Fingerprint Attendance Terminal</h3>
+                    <p class="product-desc">Dedicated fingerprint time-attendance device with USB, TCP/IP and attendance
+                        management software included.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹4,200 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="attendance">
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_ceec91d3a03e4811a2b32033b8601ddd~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_ceec91d3a03e4811a2b32033b8601ddd~mv2.png"
+                        alt="Face Attendance" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Time Attendance</p>
+                    <h3>Face Attendance Terminal</h3>
+                    <p class="product-desc">Contactless face recognition attendance terminal with mask detection,
+                        liveness detection, and cloud sync.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹7,500 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="attendance">
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_fa16dc2d30a74bddbcd537a51c172078~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_fa16dc2d30a74bddbcd537a51c172078~mv2.png"
+                        alt="Attendance Software" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Time Attendance</p>
+                    <h3>ZKTime Attendance Software</h3>
+                    <p class="product-desc">Powerful software to manage shifts, overtime, leaves, and generate
+                        attendance reports with payroll export.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹6,000 <sub>incl. taxes</sub></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── SECURITY INSPECTION ── -->
+            <div class="cat-heading" data-cat-label="security">
+                <h2>Security Inspection</h2>
+                <div class="cat-heading-line"></div>
+                <span class="cat-heading-count">3 Products</span>
+            </div>
+
+            <div class="product-card reveal" data-category="security">
+                <span class="product-badge badge-popular">Popular</span>
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_78826f18fd6d45dc8c37491504cede4c~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_78826f18fd6d45dc8c37491504cede4c~mv2.png"
+                        alt="ZKX6550" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Security Inspection</p>
+                    <h3>ZKX6550 Walk-Through Detector</h3>
+                    <p class="product-desc">High-sensitivity walk-through metal detector with 33 zones, adjustable
+                        sensitivity and high-throughput design.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹12,000 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="security">
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_d43549fc879a4de2b56b812fa9f6eafd~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_d43549fc879a4de2b56b812fa9f6eafd~mv2.png"
+                        alt="Handheld Detector" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Security Inspection</p>
+                    <h3>Handheld Metal Detector</h3>
+                    <p class="product-desc">Lightweight rechargeable handheld detector for rapid personnel screening at
+                        events, offices, and checkpoints.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹1,200 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="security">
+                <span class="product-badge badge-new">New</span>
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_fa16dc2d30a74bddbcd537a51c172078~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fafef7_fa16dc2d30a74bddbcd537a51c172078~mv2.png"
+                        alt="X-Ray System" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Security Inspection</p>
+                    <h3>X-Ray Baggage Inspection System</h3>
+                    <p class="product-desc">High-resolution X-ray baggage scanner for post offices, courts, airports,
+                        and government building checkpoints.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹85,000 <sub>incl. taxes</sub></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── ENTRANCE CONTROL ── -->
+            <div class="cat-heading" data-cat-label="entrance">
+                <h2>Entrance Control</h2>
+                <div class="cat-heading-line"></div>
+                <span class="cat-heading-count">4 Products</span>
+            </div>
+
+            <div class="product-card reveal" data-category="entrance">
+                <span class="product-badge badge-popular">Popular</span>
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_9df85300167b460b9f4a44eb2aaa6681~mv2.png/v1/crop/x_307,y_343,w_459,h_485/fill/w_551,h_582,al_c,lg_1,q_85,enc_avif,quality_auto/fafef7_9df85300167b460b9f4a44eb2aaa6681~mv2.png"
+                        alt="Flap Barrier" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Entrance Control</p>
+                    <h3>FBL Series Flap Barrier</h3>
+                    <p class="product-desc">Sleek, fast-retracting flap barriers for lobbies, co-working spaces and
+                        metro-style entry points. Bi-directional.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹45,000 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="entrance">
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_d2a04e7b1cca4cd6a8d3118eb2cf2d32~mv2.png/v1/crop/x_147,y_294,w_785,h_493/fill/w_785,h_493,al_c,q_90,enc_avif,quality_auto/Is%20your%20business%20still%20dependent%20on%20manual%20work%20(11).png"
+                        alt="Tripod Turnstile" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Entrance Control</p>
+                    <h3>Tripod Turnstile</h3>
+                    <p class="product-desc">Durable three-arm turnstile for industrial sites, factories, and locations
+                        requiring reliable physical access restriction.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹28,000 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="entrance">
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/fafef7_ff0be05178884e2b919d63d5a4a4b384~mv2.png/v1/crop/x_0,y_201,w_1080,h_679/fill/w_980,h_616,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Is%20your%20business%20still%20dependent%20on%20manual%20work%20(10).png"
+                        alt="Swing Barrier" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Entrance Control</p>
+                    <h3>Swing Barrier</h3>
+                    <p class="product-desc">Wide-lane swing barrier for wheelchair accessibility and VIP entry points.
+                        ADA-compliant with smooth motor operation.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹52,000 <sub>incl. taxes</sub></div><a href="Contact.html"
+                            class="enquire-btn">Enquire Now →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-category="entrance">
+                <span class="product-badge badge-new">New</span>
+                <div class="product-img">
+                    <img src="https://static.wixstatic.com/media/d24b0f_ae361f938d364f36a9126697e560a0ed~mv2.png/v1/crop/x_0,y_201,w_1080,h_679/fill/w_980,h_616,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Is%20your%20business%20still%20dependent%20on%20manual%20work%20(12).png"
+                        alt="Parking Boom Barrier" />
+                </div>
+                <div class="product-info">
+                    <p class="product-category-tag">Entrance Control</p>
+                    <h3>Parking Boom Barrier</h3>
+                    <p class="product-desc">Fast-lift parking boom barrier for offices, malls, and residential
+                        complexes. ANPR-ready with remote management.</p>
+                    <div class="product-footer">
+                        <div class="product-price">₹18,500 <sub>incl. taxes</sub></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No results -->
+            <div class="no-results" id="noResults">
+                <p>No products found in this category.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- BRANDS STRIP -->
+    <div class="brands-strip">
+        <p>Our Partner Brands</p>
+        <div class="brands-row">
+            <div class="brand-box"><img
+                    src="https://static.wixstatic.com/media/fafef7_c6d2a57e7f98453cbc4dd39542ec0ca2~mv2.png/v1/fill/w_750,h_750,al_c,q_90,enc_avif,quality_auto/Is%20your%20business%20still%20dependent%20on%20manual%20work%20(22)%20(1).png"
+                    alt="Brand 1" /></div>
+            <div class="brand-box"><img
+                    src="https://static.wixstatic.com/media/fafef7_cdee78df1a1f419bb2bc6e03ef48205e~mv2.png/v1/fill/w_750,h_750,al_c,q_90,enc_avif,quality_auto/Is%20your%20business%20still%20dependent%20on%20manual%20work%20(24)%20(1).png"
+                    alt="Brand 2" /></div>
+            <div class="brand-box"><img
+                    src="https://static.wixstatic.com/media/fafef7_8b3f151e8cd949ad971fa63f0bc03368~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Is%20your%20business%20still%20dependent%20on%20manual%20work%20(25).png"
+                    alt="Brand 3" /></div>
+            <div class="brand-box"><img
+                    src="https://static.wixstatic.com/media/fafef7_c6f34e058166450abcb3a3648ca3c5ad~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Is%20your%20business%20still%20dependent%20on%20manual%20work%20(26).png"
+                    alt="Brand 4" /></div>
+            <div class="brand-box"><img
+                    src="https://static.wixstatic.com/media/fafef7_0799a0536e984cf083bd0d720df7b39b~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/www_rightangle_site%20(10).png"
+                    alt="Brand 5" /></div>
+        </div>
+    </div>
+
+    <!-- CTA BAND -->
+    <div class="cta-band reveal">
+        <div>
+            <h2>Can't Find What You're Looking For?</h2>
+            <p>Our catalogue covers 50+ product models. Contact our team for custom configurations, bulk pricing, or
+                specific product enquiries not listed here.</p>
+        </div>
+        <div class="cta-btns">
+            <a href="contact.html" class="btn-primary">Get a Custom Quote →</a>
+            <a href="solutions.html" class="btn-outline">View Solutions</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>
+            <a href="index.html" class="footer-logo">Yo<span>techno</span></a>
+            <p class="footer-desc">India's leading company in biometric identity and physical access control solutions.
+                Empowering businesses with secure, smart, and reliable technology.</p>
+            <p class="footer-contact">
+                <a href="mailto:sales@yotechno.in">sales@yotechno.in</a><br />
+                <a href="mailto:info@yotechno.in">info@yotechno.in</a><br />
+                Off: 080-49922946 &nbsp;|&nbsp; Mob: +91 9886157696<br />
+                B-1, Devasandra Industrial Estate,<br />
+                Mahadevapura, Bengaluru, Karnataka – 560048
+            </p>
+        </div>
+        <div class="footer-col">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Policy</h5>
+            <ul>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Shipping Policy</a></li>
+                <li><a href="#">Refund Policy</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Follow Us</h5>
+            <ul>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </footer>
+    <div class="footer-bottom">
+        <span>© 2026 Yotechno. All rights reserved.</span>
+        <span>Built with care in Bengaluru, India</span>
+    </div>
+
+    <script>
+        // ── Hamburger ──
+        const hb = document.getElementById('hamburger');
+        const mm = document.getElementById('mobileMenu');
+        if (hb && mm) {
+            hb.addEventListener('click', () => { hb.classList.toggle('open'); mm.classList.toggle('open'); });
+            document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => { hb.classList.remove('open'); mm.classList.remove('open'); }));
+        }
+
+        // ── Scroll reveal ──
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.08 });
+        reveals.forEach(el => observer.observe(el));
+
+        // ── Filter tabs ──
+        const tabs = document.querySelectorAll('.filter-tab');
+        const cards = document.querySelectorAll('.product-card');
+        const catHeadings = document.querySelectorAll('.cat-heading');
+        const countEl = document.getElementById('visibleCount');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const filter = tab.dataset.filter;
+                let visible = 0;
+
+                cards.forEach(card => {
+                    const match = filter === 'all' || card.dataset.category === filter;
+                    card.style.display = match ? '' : 'none';
+                    if (match) visible++;
+                });
+
+                // Show/hide category headings
+                catHeadings.forEach(h => {
+                    const label = h.dataset.catLabel;
+                    h.style.display = (filter === 'all' || filter === label) ? '' : 'none';
+                });
+
+                countEl.textContent = visible;
+
+                // Show no results
+                document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+
+                // Re-trigger reveal for visible cards
+                setTimeout(() => {
+                    cards.forEach(card => {
+                        if (card.style.display !== 'none') {
+                            card.classList.remove('visible');
+                            void card.offsetWidth;
+                            card.classList.add('visible');
+                        }
+                    });
+                }, 50);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
